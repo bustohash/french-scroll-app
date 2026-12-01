@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>MotScroll — Learn French</title>
+    <meta
+      name="description"
+      content="Swipe through French words, listen to pronunciation, test yourself, and save favorites."
+    />
+
+    <!-- PWA / Home Screen Meta -->
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MotScroll" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-hud" aria-label="Controls">
+      <div class="hud-row">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">MotScroll</span>
+        </div>
+
+        <div class="hud-actions">
+          <button
+            id="quizToggle"
+            class="hud-btn"
+            type="button"
+            aria-pressed="false"
+            title="Blur English translations to test yourself"
+          >
+            <span class="hud-btn-icon" aria-hidden="true">👁</span>
+            <span>Quiz</span>
+          </button>
+
+          <button
+            id="shuffleBtn"
+            class="hud-btn"
+            type="button"
+            title="Shuffle deck"
+          >
+            <span class="hud-btn-icon" aria-hidden="true">⇄</span>
+            <span>Shuffle</span>
+          </button>
+
+          <div id="counter" class="counter" aria-live="polite">1 / 60</div>
+        </div>
+      </div>
+
+      <nav class="filter-strip" id="filterStrip" aria-label="Word categories">
+        <button class="chip is-active" type="button" data-filter="All">All</button>
+        <button class="chip" type="button" data-filter="Saved">Saved</button>
+        <button class="chip" type="button" data-filter="To Review">To Review</button>
+        <button class="chip" type="button" data-filter="Everyday">Everyday</button>
+        <button class="chip" type="button" data-filter="Verbs">Verbs</button>
+        <button class="chip" type="button" data-filter="Expressions">Expressions</button>
+        <button class="chip" type="button" data-filter="Culture & Nuance">Culture</button>
+        <button class="chip" type="button" data-filter="Advanced">Advanced</button>
+      </nav>
+    </header>
+
+    <main id="feed" class="feed" tabindex="0" aria-label="French vocabulary cards"></main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./words.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
